@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Incoterms 2025 Quiz</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:0;
+}
+
+.container{
+max-width:900px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+h1{text-align:center;}
+
+.progress{
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.question{
+font-size:18px;
+margin-bottom:20px;
+line-height:1.5;
+}
+
+.answers button{
+display:block;
+width:100%;
+margin:8px 0;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+background:#fafafa;
+cursor:pointer;
+text-align:left;
+}
+
+.answers button:hover{
+background:#eef2f7;
+}
+
+.correct{
+background:#d4edda !important;
+border-color:#28a745 !important;
+}
+
+.wrong{
+background:#f8d7da !important;
+border-color:#dc3545 !important;
+}
+
+.feedback{
+margin-top:20px;
+padding:15px;
+border-radius:8px;
+display:none;
+}
+
+.feedback.correct{
+background:#ecfdf5;
+border:1px solid #28a745;
+}
+
+.feedback.wrong{
+background:#fef2f2;
+border:1px solid #dc3545;
+}
+
+.next-btn{
+margin-top:20px;
+padding:10px 18px;
+border:none;
+background:#1e4e79;
+color:white;
+border-radius:6px;
+cursor:pointer;
+display:none;
+}
+
+.result{
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>📦 Incoterms 2025 Training</h1>
+<div id="quiz"></div>
+</div>
+
+<script>
+
+/* ========================= FRAGENPOOL ========================= */
+
+const questionPool = [
+
+{
+question:"Bei welcher Incoterms 2025 Klausel organisiert der Verkäufer den Transport bis zum Bestimmungshafen, trägt aber nicht das Risiko während der Seestrecke?",
+answers:[
+{text:"CFR", correct:true},
+{text:"EXW", correct:false},
+{text:"DAP", correct:false},
+{text:"FCA", correct:false}
+],
+explanation:"Bei CFR trägt der Verkäufer die Transportkosten bis zum Bestimmungshafen, jedoch geht das Risiko bereits bei Verladung im Verschiffungshafen auf den Käufer über. EXW ist eine Abholklausel, DAP eine Ankunftsklausel."
+},
+
+{
+question:"Welche Klausel ist für Containertransport mit Spedition häufig geeignet, wenn der Verkäufer die Ware dem ersten Frachtführer übergibt?",
+answers:[
+{text:"FCA", correct:true},
+{text:"CIF", correct:false},
+{text:"DDP", correct:false},
+{text:"FOB", correct:false}
+],
+explanation:"FCA eignet sich besonders für multimodale Transporte und Containerverkehr, da die Übergabe an den ersten Frachtführer erfolgt."
+},
+
+{
+question:"Bei welcher Klausel trägt der Verkäufer die maximalen Kosten und Risiken bis zur Lieferung im Bestimmungsland?",
+answers:[
+{text:"DDP", correct:true},
+{text:"CIP", correct:false},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"DDP ist die umfassendste Verkäuferpflicht. Der Verkäufer übernimmt Transport, Risiko und Zollformalitäten bis zum Lieferort im Importland."
+},
+
+{
+question:"Wann geht das Transportrisiko bei FOB 2025 auf den Käufer über?",
+answers:[
+{text:"Bei Übergabe an Bord des Schiffes im Verschiffungshafen", correct:true},
+{text:"Bei Zahlung der Ware", correct:false},
+{text:"Bei Ankunft im Bestimmungshafen", correct:false},
+{text:"Bei Zollfreigabe im Importland", correct:false}
+],
+explanation:"FOB ist eine klassische Verschiffungsklausel. Der Risikoübergang erfolgt bei Verladung an Bord des Schiffes."
+},
+
+{
+question:"Welche Klausel eignet sich NICHT für Luftfracht?",
+answers:[
+{text:"FAS", correct:true},
+{text:"FCA", correct:false},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"FAS ist für Seeverkehr gedacht. Für Luftfracht werden meist FCA oder CIP verwendet."
+},
+
+{
+question:"Wer organisiert bei EXW den Haupttransport?",
+answers:[
+{text:"Der Käufer", correct:true},
+{text:"Der Verkäufer", correct:false},
+{text:"Die Bank", correct:false},
+{text:"Der Zoll", correct:false}
+],
+explanation:"EXW ist die stärkste Abholklausel für den Verkäufer. Der Käufer trägt Transportorganisation, Kosten und Risiko ab Werk."
+},
+
+{
+question:"Welche Klausel beinhaltet zwingend eine Transportversicherung durch den Verkäufer?",
+answers:[
+{text:"CIP", correct:true},
+{text:"FCA", correct:false},
+{text:"EXW", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"Bei CIP muss der Verkäufer eine Transportversicherung für den Käufer abschließen."
+},
+
+{
+question:"Bei welcher Klausel trägt der Käufer die Kosten ab Verladung im Verschiffungshafen, aber nicht die Exportabwicklung?",
+answers:[
+{text:"FOB", correct:true},
+{text:"DDP", correct:false},
+{text:"CFR", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"FOB überträgt Kosten- und Risikoübergang bei Verladung an Bord. Exportabwicklung bleibt Verkäuferpflicht."
+},
+
+{
+question:"Welche Klausel ist für Inlandstransport beim Verkäufer besonders geeignet?",
+answers:[
+{text:"FCA", correct:true},
+{text:"CIF", correct:false},
+{text:"CFR", correct:false},
+{text:"DDP", correct:false}
+],
+explanation:"FCA erlaubt flexible Übergabeorte innerhalb des Verkäuferlandes."
+},
+
+{
+question:"Bei DAP erfolgt die Lieferung wann?",
+answers:[
+{text:"Am Bestimmungsort ohne Entladung", correct:true},
+{text:"Im Verschiffungshafen", correct:false},
+{text:"Beim ersten Frachtführer", correct:false},
+{text:"Nach Zollabfertigung beim Käufer", correct:false}
+],
+explanation:"DAP ist eine Ankunftsklausel. Der Verkäufer trägt Transport bis zum Lieferort, jedoch ohne Entladung."
+},
+
+// -------- Fragen 11–20 --------
+
+{
+question:"Bei welcher Klausel trägt der Verkäufer die Kosten bis zum benannten Bestimmungsort, jedoch nicht die Entladung der Ware?",
+answers:[
+{text:"DAP", correct:true},
+{text:"EXW", correct:false},
+{text:"FAS", correct:false},
+{text:"CFR", correct:false}
+],
+explanation:"DAP ist eine Ankunftsklausel. Der Verkäufer übernimmt Transportkosten bis zum vereinbarten Lieferort, jedoch nicht die Entladung. EXW ist eine Abholklausel, FAS und CFR beziehen sich auf Seeverkehrsrisiken bzw. Kostenverteilungen."
+},
+
+{
+question:"Welche Incoterms-2025-Klausel eignet sich besonders für den Containertransport über einen Spediteur?",
+answers:[
+{text:"FCA", correct:true},
+{text:"FOB", correct:false},
+{text:"CIF", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"FCA ist für multimodale Transporte und Containerverkehr geeignet, da die Ware an den ersten Frachtführer übergeben wird. FOB wird bei Containertransporten häufig vermieden, da der Zeitpunkt der Verladung schwer zu kontrollieren ist."
+},
+
+{
+question:"Wer trägt bei CIP 2025 die Versicherungspflicht?",
+answers:[
+{text:"Der Verkäufer muss eine Transportversicherung abschließen.", correct:true},
+{text:"Der Käufer versichert die Ware.", correct:false},
+{text:"Versicherung ist nicht erforderlich.", correct:false},
+{text:"Die Bank übernimmt die Versicherung.", correct:false}
+],
+explanation:"CIP verpflichtet den Verkäufer zum Abschluss einer Transportversicherung zugunsten des Käufers. Diese Regelung soll das Transportrisiko für den Käufer reduzieren."
+},
+
+{
+question:"Bei welcher Klausel endet die Verpflichtung des Verkäufers am Verladehafen und der Käufer übernimmt Haupttransport und Risiko?",
+answers:[
+{text:"FOB", correct:true},
+{text:"DDP", correct:false},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"FOB ist eine klassische Verschiffungsklausel. Verkäuferpflichten enden bei Verladung an Bord des Schiffes im Abgangshafen."
+},
+
+{
+question:"Welche Klausel ist die umfassendste Verkäuferpflicht im Import-Export-Geschäft?",
+answers:[
+{text:"DDP", correct:true},
+{text:"FCA", correct:false},
+{text:"CFR", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"DDP bedeutet Lieferung verzollt am Bestimmungsort. Der Verkäufer trägt Transport, Risiko, Zollabwicklung und Kosten bis zur Übergabe beim Käufer."
+},
+
+{
+question:"Wann geht bei CFR 2025 das Risiko auf den Käufer über?",
+answers:[
+{text:"Bei Verladung der Ware auf das Schiff im Verschiffungshafen.", correct:true},
+{text:"Bei Ankunft im Importlager.", correct:false},
+{text:"Nach Zahlung der Ware.", correct:false},
+{text:"Nach Zollfreigabe im Exportland.", correct:false}
+],
+explanation:"CFR trennt Kosten- und Risikoübergang. Kosten trägt der Verkäufer bis zum Bestimmungshafen, das Risiko geht jedoch bereits bei Verladung auf den Käufer über."
+},
+
+{
+question:"Welche Klausel ist für Luftfracht am häufigsten geeignet?",
+answers:[
+{text:"CIP oder FCA", correct:true},
+{text:"FAS", correct:false},
+{text:"FOB", correct:false},
+{text:"CFR", correct:false}
+],
+explanation:"Für Luftfracht werden meist FCA oder CIP genutzt, da diese Klauseln multimodale Transportketten besser abbilden."
+},
+
+{
+question:"Bei EXW muss der Verkäufer welche Transportpflicht erfüllen?",
+answers:[
+{text:"Keine Transportorganisation über das Werk hinaus.", correct:true},
+{text:"Organisation der Seefracht.", correct:false},
+{text:"Abschluss einer Versicherung.", correct:false},
+{text:"Zollabwicklung im Importland.", correct:false}
+],
+explanation:"EXW ist die Verkäuferklausel mit den geringsten Pflichten. Der Käufer organisiert Abholung, Transport und weitere Logistikprozesse."
+},
+
+{
+question:"Welche Klausel enthält die Pflicht des Verkäufers zur Exportzollabwicklung?",
+answers:[
+{text:"FCA, wenn vereinbart", correct:true},
+{text:"EXW grundsätzlich", correct:false},
+{text:"FOB immer", correct:false},
+{text:"FAS für Lufttransport", correct:false}
+],
+explanation:"Bei FCA übernimmt der Verkäufer meist die Exportzollformalitäten. EXW überträgt diese Pflicht normalerweise auf den Käufer."
+},
+
+{
+question:"Welche Klausel beschreibt Lieferung an Bord des Schiffes im Verschiffungshafen?",
+answers:[
+{text:"FOB", correct:true},
+{text:"DAP", correct:false},
+{text:"CIP", correct:false},
+{text:"DDP", correct:false}
+],
+explanation:"FOB ist eine klassische Seeverkehrsklausel. Die Lieferung erfolgt mit Verladung an Bord des Schiffes."
+},
+
+// -------- Fragen 21–30 --------
+
+{
+question:"Welche Kosten trägt der Verkäufer bei CIF 2025?",
+answers:[
+{text:"Fracht und Versicherung bis zum Bestimmungshafen.", correct:true},
+{text:"Importzoll des Käufers.", correct:false},
+{text:"Entladung im Bestimmungsland.", correct:false},
+{text:"Inlandstransport beim Käufer.", correct:false}
+],
+explanation:"CIF verpflichtet den Verkäufer zur Organisation und Bezahlung von Transport und Versicherung bis zum Bestimmungshafen."
+},
+
+{
+question:"Bei welcher Klausel trägt der Käufer die Transportorganisation ab Abgangsort?",
+answers:[
+{text:"EXW", correct:true},
+{text:"DDP", correct:false},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"EXW ist die stärkste Käuferklausel. Der Käufer übernimmt Transportorganisation, Kosten und Risiko ab Werk."
+},
+
+{
+question:"Welche Klausel eignet sich besonders für multimodale Transportketten?",
+answers:[
+{text:"FCA oder CIP", correct:true},
+{text:"FAS ausschließlich", correct:false},
+{text:"FOB ausschließlich", correct:false},
+{text:"CFR nur für Luftfracht", correct:false}
+],
+explanation:"Multimodale Transporte erfordern flexible Klauseln wie FCA oder CIP."
+},
+
+{
+question:"Bei DAP trägt der Verkäufer welche Verantwortung?",
+answers:[
+{text:"Transport bis zum vereinbarten Lieferort ohne Entladung.", correct:true},
+{text:"Zollabwicklung im Importland.", correct:false},
+{text:"Risiko ab Verschiffungshafen.", correct:false},
+{text:"Versicherungspflicht für Käufer.", correct:false}
+],
+explanation:"DAP ist eine Ankunftsklausel ohne Entladepflicht für den Verkäufer."
+},
+
+{
+question:"Welche Klausel wird im Containerverkehr häufig als praxisgerechter angesehen als FOB?",
+answers:[
+{text:"FCA", correct:true},
+{text:"FAS", correct:false},
+{text:"CFR", correct:false},
+{text:"EXW", correct:false}
+],
+explanation:"Bei Containertransporten ist FCA sinnvoller, da die Kontrolle über den Übergabezeitpunkt besser ist als bei FOB."
+},
+
+{
+question:"Welche Klausel eignet sich am wenigsten für den Containerumschlag über einen Spediteur im multimodalen Verkehr?",
+answers:[
+{text:"FOB", correct:true},
+{text:"FCA", correct:false},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"FOB kann bei Containertransporten problematisch sein, da die Kontrolle über den Zeitpunkt der Verladung auf das Schiff oft nicht eindeutig ist. FCA ist für Containerverkehr besser geeignet, da die Übergabe an den ersten Frachtführer erfolgt."
+},
+
+{
+question:"Wer organisiert bei CIF 2025 die Transportversicherung?",
+answers:[
+{text:"Der Verkäufer", correct:true},
+{text:"Der Käufer", correct:false},
+{text:"Die Reederei", correct:false},
+{text:"Der Spediteur des Käufers", correct:false}
+],
+explanation:"CIF verpflichtet den Verkäufer zur Organisation und Bezahlung einer Mindesttransportversicherung zugunsten des Käufers. Diese Regelung schützt den Käufer während des Haupttransportes."
+},
+
+{
+question:"Bei welcher Klausel trägt der Käufer das Risiko bereits ab Werkübergabe?",
+answers:[
+{text:"EXW", correct:true},
+{text:"FCA", correct:false},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"EXW ist die Käuferklausel mit dem frühesten Risikoübergang. Sobald die Ware am Werk des Verkäufers bereitgestellt wird, trägt der Käufer Risiko und Transportverantwortung."
+},
+
+{
+question:"Welche Klausel ist eine klassische Ankunftsklausel?",
+answers:[
+{text:"DAP", correct:true},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false},
+{text:"FCA", correct:false}
+],
+explanation:"DAP bedeutet Lieferung am Bestimmungsort ohne Entladung. Der Verkäufer trägt Transportkosten und Risiko bis zum vereinbarten Zielort."
+},
+
+{
+question:"Bei welcher Klausel übernimmt der Verkäufer die Exportzollabwicklung normalerweise?",
+answers:[
+{text:"FCA", correct:true},
+{text:"EXW", correct:false},
+{text:"FOB", correct:false},
+{text:"CFR", correct:false}
+],
+explanation:"Bei FCA übernimmt der Verkäufer in der Praxis häufig die Exportzollformalitäten, während bei EXW diese Pflicht normalerweise beim Käufer liegt."
+},
+
+// -------- Fragen 31–40 --------
+
+{
+question:"Welche Kosten trägt der Käufer bei FOB?",
+answers:[
+{text:"Haupttransport ab Verschiffungshafen, Versicherung und Importabgaben", correct:true},
+{text:"Inlandstransport im Verkäuferland", correct:false},
+{text:"Exportzoll des Verkäufers", correct:false},
+{text:"Verladung auf das Schiff", correct:false}
+],
+explanation:"Bei FOB endet die Verkäuferpflicht mit der Verladung an Bord. Danach trägt der Käufer Transportkosten, Versicherung sowie Importabgaben."
+},
+
+{
+question:"Warum ist CIP für Luftfracht besonders relevant?",
+answers:[
+{text:"Weil Versicherung und multimodaler Transport eingeschlossen sind.", correct:true},
+{text:"Weil ausschließlich Seetransport erlaubt ist.", correct:false},
+{text:"Weil keine Transportversicherung benötigt wird.", correct:false},
+{text:"Weil Zollabgaben entfallen.", correct:false}
+],
+explanation:"CIP eignet sich für Luft- und multimodale Transporte, da der Verkäufer Transport und Mindestversicherung organisiert."
+},
+
+{
+question:"Welche Klausel beschreibt Lieferung am Bestimmungsort ohne Entladung?",
+answers:[
+{text:"DAP", correct:true},
+{text:"DDP", correct:false},
+{text:"CIF", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"DAP verpflichtet den Verkäufer zur Lieferung bis zum vereinbarten Ort, jedoch ohne Entladepflicht."
+},
+
+{
+question:"Bei welcher Klausel trägt der Verkäufer die höchsten Verpflichtungen?",
+answers:[
+{text:"DDP", correct:true},
+{text:"EXW", correct:false},
+{text:"FCA", correct:false},
+{text:"FOB", correct:false}
+],
+explanation:"DDP ist die umfassendste Verkäuferklausel mit Transport-, Risiko- und Zollverantwortung bis zur Lieferung im Importland."
+},
+
+{
+question:"Welche Klausel ist besonders für internationale Straßentransporte geeignet?",
+answers:[
+{text:"FCA", correct:true},
+{text:"FAS", correct:false},
+{text:"CFR", correct:false},
+{text:"CIF", correct:false}
+],
+explanation:"FCA ist multimodal einsetzbar und daher besonders geeignet für Landtransport und Speditionsabwicklung."
+},
+
+{
+question:"Bei DAP trägt der Verkäufer welche Hauptverantwortung?",
+answers:[
+{text:"Transport bis zum Bestimmungsort ohne Entladung", correct:true},
+{text:"Versicherungspflicht für den Käufer", correct:false},
+{text:"Importzollabwicklung im Käuferland", correct:false},
+{text:"Risikoübergang im Verschiffungshafen", correct:false}
+],
+explanation:"DAP ist eine Ankunftsklausel ohne Entladepflicht. Die Importzollabwicklung liegt normalerweise beim Käufer."
+},
+
+{
+question:"Welche Klausel eignet sich nicht für Luftfrachttransport?",
+answers:[
+{text:"FAS", correct:true},
+{text:"CIP", correct:false},
+{text:"FCA", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"FAS ist eine Seeverkehrsklausel und daher für Luftfracht ungeeignet."
+},
+
+{
+question:"Bei FOB erfolgt der Gefahrenübergang wann?",
+answers:[
+{text:"Bei Verladung an Bord des Schiffes", correct:true},
+{text:"Bei Zahlungseingang", correct:false},
+{text:"Bei Ankunft im Importlager", correct:false},
+{text:"Nach Zollabwicklung im Importland", correct:false}
+],
+explanation:"FOB trennt Kosten- und Risikoübergang. Risiko geht bei Verladung auf den Käufer über."
+},
+
+{
+question:"Welche Klausel ist die stärkste Käuferklausel?",
+answers:[
+{text:"EXW", correct:true},
+{text:"DDP", correct:false},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false}
+],
+explanation:"EXW überträgt nahezu alle Transport- und Organisationspflichten auf den Käufer."
+},
+
+{
+question:"Welche Klausel kombiniert Transportorganisation und Mindestversicherung durch den Verkäufer?",
+answers:[
+{text:"CIP", correct:true},
+{text:"FCA", correct:false},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"CIP verpflichtet den Verkäufer zum Abschluss einer Transportversicherung zusätzlich zur Transportorganisation."
+},
+
+// -------- Fragen 41–50 --------
+
+{
+question:"Bei welcher Klausel organisiert der Verkäufer den Haupttransport, trägt aber nicht das Risiko während der Hauptbeförderung?",
+answers:[
+{text:"CFR", correct:true},
+{text:"EXW", correct:false},
+{text:"FCA", correct:false},
+{text:"DDP", correct:false}
+],
+explanation:"Bei CFR trägt der Verkäufer die Transportkosten bis zum Bestimmungshafen, jedoch geht das Transportrisiko bereits bei Verladung auf den Käufer über. EXW ist eine reine Abholklausel, während DDP die maximale Verkäuferpflicht darstellt."
+},
+
+{
+question:"Welche Klausel ist für Containertransport über internationale Speditionsketten besonders geeignet?",
+answers:[
+{text:"FCA", correct:true},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false},
+{text:"CIF", correct:false}
+],
+explanation:"FCA ist multimodal einsetzbar und daher für Container- und Speditionsverkehre geeignet. FOB kann bei Containertransporten logistisch problematisch sein, da die Schiffsladungsübergabe schwer kontrollierbar ist."
+},
+
+{
+question:"Bei welcher Klausel trägt der Verkäufer die Pflicht zur Mindesttransportversicherung?",
+answers:[
+{text:"CIP", correct:true},
+{text:"DAP", correct:false},
+{text:"EXW", correct:false},
+{text:"FOB", correct:false}
+],
+explanation:"CIP verpflichtet den Verkäufer zum Abschluss einer Transportversicherung für den Käufer. Die Versicherung muss mindestens den in den Incoterms 2025 definierten Mindestschutz bieten."
+},
+
+{
+question:"Welche Klausel beschreibt Lieferung ohne Entladung am Bestimmungsort?",
+answers:[
+{text:"DAP", correct:true},
+{text:"CFR", correct:false},
+{text:"FAS", correct:false},
+{text:"EXW", correct:false}
+],
+explanation:"DAP ist eine Ankunftsklausel. Der Verkäufer liefert bis zum vereinbarten Zielort, ist jedoch nicht für die Entladung verantwortlich."
+},
+
+{
+question:"Wer trägt bei EXW die Organisation des Transports?",
+answers:[
+{text:"Der Käufer", correct:true},
+{text:"Der Verkäufer", correct:false},
+{text:"Der Spediteur des Verkäufers", correct:false},
+{text:"Die Versicherungsgesellschaft", correct:false}
+],
+explanation:"EXW ist die Verkäuferklausel mit den geringsten Verpflichtungen. Der Käufer organisiert Transport, Exportabwicklung und Risikoabsicherung."
+},
+
+{
+question:"Welche Klausel ist eine klassische Verschiffungsklausel im Seeverkehr?",
+answers:[
+{text:"FOB", correct:true},
+{text:"DAP", correct:false},
+{text:"CIP", correct:false},
+{text:"EXW", correct:false}
+],
+explanation:"FOB wird im Seeverkehr verwendet. Lieferung erfolgt bei Verladung auf das Schiff im Abgangshafen."
+},
+
+{
+question:"Bei welcher Klausel trägt der Verkäufer Transportkosten bis zum Bestimmungshafen?",
+answers:[
+{text:"CFR", correct:true},
+{text:"FCA", correct:false},
+{text:"EXW", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"Bei CFR übernimmt der Verkäufer die Kosten bis zum Bestimmungshafen, während das Risiko bereits beim Abgang übergeht."
+},
+
+{
+question:"Welche Klausel ist für multimodale Transportketten am flexibelsten?",
+answers:[
+{text:"FCA", correct:true},
+{text:"CIP", correct:false},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"FCA erlaubt Übergabe an einen beliebigen ersten Frachtführer und ist daher für komplexe Transportketten geeignet."
+},
+
+{
+question:"Bei welcher Klausel übernimmt der Verkäufer Importzollformalitäten?",
+answers:[
+{text:"DDP", correct:true},
+{text:"DAP", correct:false},
+{text:"CIF", correct:false},
+{text:"FOB", correct:false}
+],
+explanation:"DDP ist die umfassendste Verkäuferpflicht. Dazu gehört auch die Zollabwicklung im Importland."
+},
+
+{
+question:"Welche Klausel eignet sich besonders für Luftfracht?",
+answers:[
+{text:"CIP oder FCA", correct:true},
+{text:"FAS", correct:false},
+{text:"FOB", correct:false},
+{text:"CFR", correct:false}
+],
+explanation:"Für Luftfracht werden meist FCA oder CIP verwendet, da diese multimodale Transportwege unterstützen."
+},
+
+// -------- Fragen 51–55 --------
+
+{
+question:"Wann erfolgt der Risikoübergang bei DAP?",
+answers:[
+{text:"Bei Bereitstellung der Ware am Bestimmungsort ohne Entladung", correct:true},
+{text:"Bei Verladung im Verschiffungshafen", correct:false},
+{text:"Nach Zahlung der Rechnung", correct:false},
+{text:"Bei Zollfreigabe im Importland", correct:false}
+],
+explanation:"DAP ist eine Ankunftsklausel. Risiko und Kosten gehen bis zum Lieferort, jedoch ohne Entladepflicht, beim Verkäufer."
+},
+
+{
+question:"Welche Klausel ist für Containerumschlag im Speditionsverkehr besonders praxisgerecht?",
+answers:[
+{text:"FCA", correct:true},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false},
+{text:"DDP", correct:false}
+],
+explanation:"FCA wird im Containerverkehr bevorzugt, da die Ware meist nicht direkt an Bord des Schiffes übergeben wird."
+},
+
+{
+question:"Bei welcher Klausel trägt der Käufer Transport- und Risikoabwicklung ab Abgangsort?",
+answers:[
+{text:"EXW", correct:true},
+{text:"CIP", correct:false},
+{text:"DAP", correct:false},
+{text:"CFR", correct:false}
+],
+explanation:"EXW überträgt nahezu alle logistischen Verantwortlichkeiten auf den Käufer ab Werk."
+},
+
+{
+question:"Welche Klausel kombiniert Transportorganisation und Versicherungspflicht durch den Verkäufer?",
+answers:[
+{text:"CIP", correct:true},
+{text:"FCA", correct:false},
+{text:"FOB", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"CIP verpflichtet den Verkäufer zur Organisation des Transports und zum Abschluss einer Mindestversicherung."
+},
+
+{
+question:"Welche Klausel beschreibt Lieferung am benannten Ort ohne Entladung bei voller Verkäuferverantwortung für Transportkosten?",
+answers:[
+{text:"DAP", correct:true},
+{text:"CIF", correct:false},
+{text:"EXW", correct:false},
+{text:"FAS", correct:false}
+],
+explanation:"DAP ist eine typische Ankunftsklausel ohne Entladepflicht, bei der der Verkäufer den Transport bis zum Zielort organisiert."
+},
+
+
+];
+
+function shuffle(array){
+return array.sort(()=>Math.random()-0.5);
+}
+
+let quizQuestions=[];
+let current=0;
+let score=0;
+
+function startQuiz(){
+quizQuestions=shuffle([...questionPool]).slice(0,10);
+current=0;
+score=0;
+showQuestion();
+}
+
+function showQuestion(){
+
+const quiz=document.getElementById("quiz");
+const q=quizQuestions[current];
+
+quiz.innerHTML=`
+<div class="progress">Frage ${current+1} von 10</div>
+<div class="question">${q.question}</div>
+<div class="answers"></div>
+<div class="feedback" id="feedback"></div>
+<button class="next-btn" id="nextBtn">Weiter</button>
+`;
+
+const answersDiv=document.querySelector(".answers");
+
+shuffle([...q.answers]).forEach(ans=>{
+let btn=document.createElement("button");
+btn.textContent=ans.text;
+btn.onclick=()=>selectAnswer(btn,ans.correct);
+answersDiv.appendChild(btn);
+});
+}
+
+function selectAnswer(button,correct){
+
+const buttons=document.querySelectorAll(".answers button");
+buttons.forEach(b=>b.disabled=true);
+
+const feedback=document.getElementById("feedback");
+const q=quizQuestions[current];
+
+if(correct){
+button.classList.add("correct");
+feedback.className="feedback correct";
+feedback.innerHTML="<strong>Richtig.</strong><br><br>"+q.explanation;
+score++;
+}else{
+button.classList.add("wrong");
+feedback.className="feedback wrong";
+feedback.innerHTML="<strong>Falsch.</strong><br><br>"+q.explanation;
+
+buttons.forEach(b=>{
+if(b.textContent===q.answers.find(a=>a.correct).text){
+b.classList.add("correct");
+}
+});
+}
+
+feedback.style.display="block";
+document.getElementById("nextBtn").style.display="inline-block";
+document.getElementById("nextBtn").onclick=nextQuestion;
+}
+
+function nextQuestion(){
+current++;
+if(current<10){
+showQuestion();
+}else{
+showResult();
+}
+}
+
+function showResult(){
+
+let percent=Math.round((score/10)*100);
+let level="";
+
+if(percent>=90) level="Sehr gute Kenntnisse der Incoterms 2025 – prüfungsreifes Niveau.";
+else if(percent>=75) level="Gute Vorbereitung – kleinere Wiederholung sinnvoll.";
+else if(percent>=60) level="Grundverständnis vorhanden – weitere Übung empfohlen.";
+else if(percent>=40) level="Deutliche Wissenslücken – gezieltes Training notwendig.";
+else level="Dringender Lernbedarf im Bereich Incoterms 2025.";
+
+document.getElementById("quiz").innerHTML=`
+<div class="result">
+<h2>Ergebnis</h2>
+<p><strong>${score}/10 Punkte</strong></p>
+<p>${percent}%</p>
+<p>${level}</p>
+<br>
+<button onclick="location.reload()" class="next-btn" style="display:inline-block">Quiz neu starten</button>
+</div>
+`;
+
+}
+
+startQuiz();
+
+</script>
+
+</body>
+</html>
